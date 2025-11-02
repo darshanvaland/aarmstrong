@@ -1,0 +1,75 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # ----------------------------------------
+    # 1️⃣ Custom redirect (your specific blog redirect)
+    # Must be before Laravel rules
+    # ----------------------------------------
+    RewriteCond %{HTTP_HOST} ^(www\.)?armstrongex\.com$ [NC]
+    RewriteRule ^blog?$ https://www.armstrongex.com/blogs [R=301,L]
+    RewriteRule ^blogs/how-mulch-film-punching-machines-improve/?$ https://www.armstrongex.com/blogs/mulch-film-punching-machines-for-better-yield-efficiency [R=301,L]
+    RewriteRule ^blogs/improving-cleanroom-packaging-compliance/?$ https://www.armstrongex.com/blogs/cleanroom-packaging-with-advanced-inner-liner-machines [R=301,L]
+    RewriteRule ^blogs/double-sided-printing-for-pp-bags/?$ https://www.armstrongex.com/blogs/double-sided-printing-for-pp-bags-with-printek-6 [R=301,L]
+    RewriteRule ^blogs/why-liner-testing-is-crucial-for-packaging-quality-assurance/?$ https://www.armstrongex.com/blogs/liner-testing-is-crucial-for-packaging-quality [R=301,L]
+    RewriteRule ^blogs/sewing-machines-can-reduce-labor-costs-and-increase-output/?$ https://www.armstrongex.com/blogs/sewing-machines-reduce-labor-costs-increase-output [R=301,L]
+    RewriteRule ^blogs/small-bags-vs-large-bags-how-a-bale-press-machine-handles-both/?$ https://www.armstrongex.com/blogs/bale-press-machine-for-small-bags-large-bags [R=301,L]
+    RewriteRule ^blogs/from-large-rolls-to-precise-cuts/?$ https://www.armstrongex.com/blogs/benefits-of-roll-conversion-in-large-rolls-precise-cuts [R=301,L]
+    RewriteRule ^blogs/efficiency-and-profitability-with-flexographic-bag/?$ https://www.armstrongex.com/blogs/efficient-profitable-flexographic-bag-printing-technology [R=301,L]
+    RewriteRule ^blogs/top-5-industries-benefiting-from-heavy-duty-webbing-loom-machines/?$ https://www.armstrongex.com/blogs/industries-benefits-from-heavy-duty-webbing-loom-machines [R=301,L]
+    RewriteRule ^blogs/reducing-costs-with-mechanical-perforation-in-flexible-packaging-manufacturing/?$ https://www.armstrongex.com/blogs/cut-costs-with-mechanical-perforation-in-packaging [R=301,L]
+    RewriteRule ^blogs/how-pinch-bottom-machines-are-revolutionizing-bag-packaging/?$ https://www.armstrongex.com/blogs/revolution-in-bag-packaging-using-pinch-bottom-machines [R=301,L]
+    RewriteRule ^blogs/why-automatic-belt-stitching-machines-are-essential/?$ https://www.armstrongex.com/blogs/automatic-belt-stitching-machines-for-super-sack-bags [R=301,L]
+    RewriteRule ^blogs/high-speed-roll-to-roll-gusseting-efficiency-in-manufacturing?$ https://www.armstrongex.com/blogs/high-speed-roll-to-roll-gusseting [R=301,L]
+    RewriteRule ^blogs/streamlining-fibc-production-the-benefits-of-the-fabric-reversing-machine?$ https://www.armstrongex.com/blogs/streamlining-fibc-production-using-fabric-reversing-machine [R=301,L]
+    RewriteRule ^blogs/liner-testing-machines-ensure-product-safety-during-transportation?$ https://www.armstrongex.com/blogs/liner-testing-machines-for-safe-product-transport [R=301,L]
+    RewriteRule ^sewing-machines?$ https://www.armstrongex.com/category/sewing [R=301,L]
+     RewriteRule ^privacypolicy?$ https://www.armstrongex.com/privacy-policy [R=301,L]
+    # ----------------------------------------
+    # 2️⃣ Handle Authorization Header
+    # ----------------------------------------
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # ----------------------------------------
+    # 3️⃣ Handle X-XSRF-Token Header
+    # ----------------------------------------
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # ----------------------------------------
+    # 4️⃣ Redirect Trailing Slashes If Not A Folder
+    # ----------------------------------------
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # ----------------------------------------
+    # 5️⃣ Laravel front controller
+    # ----------------------------------------
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+
+    # ----------------------------------------
+    # 6️⃣ Force HTTPS + www
+    # ----------------------------------------
+    RewriteCond %{HTTPS} !=on [OR]
+    RewriteCond %{HTTP_HOST} !^www\. [NC]
+    RewriteRule ^ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301,NE]
+
+    # ----------------------------------------
+    # 7️⃣ Security header
+    # ----------------------------------------
+    Header always set Content-Security-Policy "upgrade-insecure-requests;"
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php82” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php82 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
